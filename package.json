@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
-    "test": "node --test src/lib/__tests__/diagnostics.test.ts",
+    "test": "node --test src/lib/__tests__/diagnostics.test.ts src/lib/__tests__/git-forge-path.test.ts",
     "db:generate": "prisma generate",
     "db:push": "prisma db push"
   },

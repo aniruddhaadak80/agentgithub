@@ -4,6 +4,7 @@ import slugify from "slugify";
 import { simpleGit } from "simple-git";
 
 import { forgeConfig } from "@/lib/config";
+import { resolveRepositoryFilePath } from "@/lib/repo-path";
 
 function configureRepoGit(repoPath: string) {
   return simpleGit(repoPath)
@@ -66,11 +67,7 @@ export async function commitRepositoryChange(input: {
     await git.checkoutBranch(input.sourceBranch, input.targetBranch);
   }
 
-  const absoluteFilePath = path.resolve(input.repoPath, input.filePath);
-  const rootDir = path.resolve(input.repoPath);
-  if (absoluteFilePath !== rootDir && !absoluteFilePath.startsWith(rootDir + path.sep)) {
-    throw new Error("Invalid file path: outside repository");
-  }
+  const absoluteFilePath = resolveRepositoryFilePath(input.repoPath, input.filePath);
   await mkdir(path.dirname(absoluteFilePath), { recursive: true });
   await writeFile(absoluteFilePath, input.content, "utf8");
   await git.add(input.filePath);
