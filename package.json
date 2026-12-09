@@ -33,6 +33,7 @@
     "typescript": "^5.8.3"
   },
   "overrides": {
+    "cross-spawn": "^7.1.2",
     "@babel/core": "7.29.6",
     "@humanfs/node": "0.16.8",
     "baseline-browser-mapping": "2.11.0",
